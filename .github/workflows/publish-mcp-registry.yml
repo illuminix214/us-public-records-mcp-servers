@@ -22,16 +22,42 @@ jobs:
       - name: Authenticate via GitHub OIDC
         run: ./mcp-publisher login github-oidc
 
-      - name: Validate and publish all 3 MCP server manifests
+      - name: Validate and publish new MCP server manifest versions
         run: |
-          for manifest in \
-            registry/us-code-violations/server.json \
-            registry/us-str-permits/server.json \
-            registry/us-mech-equipment/server.json \
-            registry/us-liquor-licenses/server.json; do
-            echo "=== Publishing ${manifest} ==="
-            cp "${manifest}" ./server.json
-            ./mcp-publisher validate server.json
-            ./mcp-publisher publish
-            rm -f ./server.json
-          done
+          python3 - <<'EOF'
+          import json
+          import pathlib
+          import shutil
+          import subprocess
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          manifests = [
+              "registry/us-code-violations/server.json",
+              "registry/us-str-permits/server.json",
+              "registry/us-mech-equipment/server.json",
+              "registry/us-liquor-licenses/server.json",
+          ]
+          for manifest in manifests:
+              data = json.loads(pathlib.Path(manifest).read_text())
+              name_enc = urllib.parse.quote(data["name"], safe="")
+              ver_enc = urllib.parse.quote(data["version"], safe="")
+              check_url = f"https://registry.modelcontextprotocol.io/v0.1/servers/{name_enc}/versions/{ver_enc}"
+              try:
+                  with urllib.request.urlopen(check_url, timeout=15) as resp:
+                      if resp.status == 200:
+                          print(f"SKIP {data['name']}@{data['version']} (already published)")
+                          continue
+              except urllib.error.HTTPError as err:
+                  if err.code != 404:
+                      raise
+
+              print(f"=== Publishing {manifest} ({data['name']}@{data['version']}) ===")
+              shutil.copyfile(manifest, "server.json")
+              try:
+                  subprocess.run(["./mcp-publisher", "validate", "server.json"], check=True)
+                  subprocess.run(["./mcp-publisher", "publish"], check=True)
+              finally:
+                  pathlib.Path("server.json").unlink(missing_ok=True)
+          EOF
