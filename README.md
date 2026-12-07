@@ -82,3 +82,13 @@ Add [configs/mcp-all-servers.json](./configs/mcp-all-servers.json) to Claude Des
 ## Batch Automation & Recipes
 
 Looking for scheduled CRM/Google Sheets pipelines via Apify REST API, **n8n**, **Make.com**, or **Claude**? See [recipes/README.md](./recipes/README.md).
+
+---
+
+## Official MCP Registry
+
+All three hosted Streamable HTTP servers include manifests (`server.json`) for publishing to `registry.modelcontextprotocol.io`:
+
+- `io.github.illuminix214/us-code-violations` ([manifest](./registry/us-code-violations/server.json))
+- `io.github.illuminix214/us-str-permits` ([manifest](./registry/us-str-permits/server.json))
+- `io.github.illuminix214/us-mech-equipment` ([manifest](./registry/us-mech-equipment/server.json))

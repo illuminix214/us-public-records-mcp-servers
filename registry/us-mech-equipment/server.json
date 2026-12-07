@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.illuminix214/us-mech-equipment",
+  "title": "US Commercial Elevator, Boiler & Cooling Tower MCP",
+  "description": "Commercial elevator, boiler, cooling tower & mechanical compliance leads across 7 US cities.",
+  "websiteUrl": "https://apify.com/illuminix/us-mech-equipment-mcp",
+  "repository": {
+    "url": "https://github.com/illuminix214/us-public-records-mcp-servers",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://illuminix--us-mech-equipment-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token formatted as 'Bearer <APIFY_TOKEN>'.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

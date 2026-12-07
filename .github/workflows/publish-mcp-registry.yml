@@ -1,0 +1,36 @@
+name: Publish to Official MCP Registry
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install mcp-publisher CLI
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar -xz mcp-publisher
+          chmod +x ./mcp-publisher
+
+      - name: Authenticate via GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Validate and publish all 3 MCP server manifests
+        run: |
+          for manifest in \
+            registry/us-code-violations/server.json \
+            registry/us-str-permits/server.json \
+            registry/us-mech-equipment/server.json; do
+            echo "=== Publishing ${manifest} ==="
+            cp "${manifest}" ./server.json
+            ./mcp-publisher validate server.json
+            ./mcp-publisher publish
+            rm -f ./server.json
+          done

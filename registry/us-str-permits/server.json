@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.illuminix214/us-str-permits",
+  "title": "US Short-Term Rental (STR) Permits MCP",
+  "description": "Active short-term rental (Airbnb/Vrbo) permits, host contacts & expirations in 13 US cities.",
+  "websiteUrl": "https://apify.com/illuminix/us-str-permits-mcp-actor",
+  "repository": {
+    "url": "https://github.com/illuminix214/us-public-records-mcp-servers",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://illuminix--us-str-permits-mcp-actor.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token formatted as 'Bearer <APIFY_TOKEN>'.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
