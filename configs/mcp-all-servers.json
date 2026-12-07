@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "us-code-violations": {
+      "url": "https://illuminix--us-code-violations-mcp-actor.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer <APIFY_TOKEN>"
+      }
+    },
+    "us-str-permits": {
+      "url": "https://illuminix--us-str-permits-mcp-actor.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer <APIFY_TOKEN>"
+      }
+    },
+    "us-mech-equipment": {
+      "url": "https://illuminix--us-mech-equipment-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer <APIFY_TOKEN>"
+      }
+    }
+  }
+}
