@@ -12,7 +12,13 @@ Hosted **Streamable HTTP MCP servers** (and batch API Actors on Apify) providing
 | **US Short-Term Rental (STR) Permits** | **13** | Socrata, CKAN, ArcGIS, CSV | [Apify Store](https://apify.com/illuminix/us-str-permits-mcp-actor) | `https://illuminix--us-str-permits-mcp-actor.apify.actor/mcp` | `$0.005` start · `$0.003`/record · `$0.010`/MCP call |
 | **US Commercial Elevator, Boiler & Cooling Towers** | **10** | Socrata open data | [Apify Store](https://apify.com/illuminix/us-mech-equipment-mcp) | `https://illuminix--us-mech-equipment-mcp.apify.actor/mcp` | `$0.005` start · `$0.004`/record · `$0.010`/MCP call |
 
-*(Note on pricing: prices in USD — see each Actor's [Apify Store](https://apify.com/illuminix) page for live billing details.)*
+*(Note on pricing: prices in USD; Apify Store subscription tier discounts of **10% / 20% / 30% off** apply for Bronze / Silver / Gold subscribers. See each Actor's [Apify Store](https://apify.com/illuminix) page for live billing details.)*
+
+### Ready-to-Run 1-Click Apify Store Presets (Tasks)
+
+- [Roof & Structural Code Violations (Top US Cities)](https://apify.com/illuminix/us-code-violations-mcp-actor/examples/roof-structural-code-violations)
+- [Active STR Permits with Host Contacts & Expirations](https://apify.com/illuminix/us-str-permits-mcp-actor/examples/active-str-permits-host-contacts)
+- [Elevator, Cooling Tower & Boiler Leads (NYC, Chicago, Austin)](https://apify.com/illuminix/us-mech-equipment-mcp/examples/elevator-cooling-tower-boiler-leads)
 
 ---
 

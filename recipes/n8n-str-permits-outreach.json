@@ -1,0 +1,181 @@
+{
+  "name": "US STR Permits & Host Contacts Weekly Outreach (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [1],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "b1b2c3d4-0002-4000-8000-000000000001",
+      "name": "Every Monday 9 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/illuminix~us-str-permits-mcp-actor/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{ $env.APIFY_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"cities\": [\"nashville\", \"sandiego\", \"orlando\", \"norfolk\", \"scottsdale\"],\n  \"onlyActive\": true,\n  \"maxResultsPerCity\": 25,\n  \"includeRaw\": false\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "b1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Run Apify STR Permits Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-has-phone",
+              "leftValue": "={{ $json.contactPhone }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "b1b2c3d4-0002-4000-8000-000000000003",
+      "name": "Filter Records with Host Phone",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "str-city",
+              "name": "city",
+              "value": "={{ $json.city }}",
+              "type": "string"
+            },
+            {
+              "id": "str-permit-id",
+              "name": "permitId",
+              "value": "={{ $json.permitId }}",
+              "type": "string"
+            },
+            {
+              "id": "str-host",
+              "name": "hostOrOperator",
+              "value": "={{ $json.hostOrOperator }}",
+              "type": "string"
+            },
+            {
+              "id": "str-phone",
+              "name": "contactPhone",
+              "value": "={{ $json.contactPhone }}",
+              "type": "string"
+            },
+            {
+              "id": "str-address",
+              "name": "address",
+              "value": "={{ $json.address }}",
+              "type": "string"
+            },
+            {
+              "id": "str-expiration",
+              "name": "expirationDate",
+              "value": "={{ $json.expirationDate }}",
+              "type": "string"
+            },
+            {
+              "id": "str-beds",
+              "name": "bedroomLimit",
+              "value": "={{ $json.bedroomLimit }}",
+              "type": "string"
+            },
+            {
+              "id": "str-guests",
+              "name": "guestLimit",
+              "value": "={{ $json.guestLimit }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "b1b2c3d4-0002-4000-8000-000000000004",
+      "name": "Format Outreach Row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [940, 300]
+    }
+  ],
+  "connections": {
+    "Every Monday 9 AM": {
+      "main": [
+        [
+          {
+            "node": "Run Apify STR Permits Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify STR Permits Actor": {
+      "main": [
+        [
+          {
+            "node": "Filter Records with Host Phone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Records with Host Phone": {
+      "main": [
+        [
+          {
+            "node": "Format Outreach Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

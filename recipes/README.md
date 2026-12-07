@@ -26,15 +26,12 @@ To pull CSV instead of JSON, append `&format=csv`. Swap the Actor ID path segmen
 
 ---
 
-## 2. n8n Scheduled Lead Pipeline (Code Violations -> Google Sheets / Slack)
+## 2. Importable n8n Workflow Templates (JSON)
 
-1. **Schedule Trigger**: Every Monday at 8:00 AM.
-2. **Apify Node (Run Actor)**:
-   - Actor: `illuminix/us-code-violations-mcp-actor`
-   - Input JSON: `{"cities": ["chicago", "la", "mesa", "norfolk"], "onlyOpen": true, "maxResultsPerCity": 100}`
-3. **Apify Node (Get Dataset Items)**: Read items from `defaultDatasetId`.
-4. **Filter / If Node**: Keep records where `distressSeverity` equals `high` (or filter by contractor trade keywords in `description`).
-5. **Google Sheets / HubSpot / Slack**: Append deduplicated rows keyed by `cityKey + recordId`.
+Import either ready-to-run workflow JSON directly in **n8n -> Workflow -> Import from File** and set your `APIFY_TOKEN` environment variable:
+
+- [n8n-code-violations-to-sheets.json](./n8n-code-violations-to-sheets.json) — Weekly Monday schedule querying 5 US cities (`keyword: "roof"`), filtering `distressSeverity == "high"`, and formatting clean fields for Google Sheets, Slack, or HubSpot.
+- [n8n-str-permits-outreach.json](./n8n-str-permits-outreach.json) — Weekly Monday schedule fetching active STR permits across Nashville, San Diego, Orlando, Norfolk, and Scottsdale, filtering records with `contactPhone` present, and formatting CRM outreach fields.
 
 ---
 
