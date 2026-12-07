@@ -1,5 +1,7 @@
 # US Public Records & Property Intelligence MCP Servers
 
+[![mcptry](https://mcptry.com/badge/io.github.illuminix214/us-code-violations)](https://mcptry.com/servers/io.github.illuminix214/us-code-violations)
+
 Hosted **Streamable HTTP MCP servers** (and batch API Actors on Apify) providing structured, normalized lead and compliance data across **47 live US federal/state/municipal open-data feeds**—covering code violations, short-term rental (STR) permits, commercial elevator/boiler/cooling-tower compliance, and liquor license applications—with **zero proxies, zero municipal logins, and zero setup**.
 
 > This repository contains documentation, `.mcp.json` client configurations, sample schemas, and automation recipes for the hosted Apify Actors below. Source code remains hosted on Apify.
