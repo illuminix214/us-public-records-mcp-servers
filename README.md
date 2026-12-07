@@ -58,7 +58,7 @@ Add [configs/mcp-all-servers.json](./configs/mcp-all-servers.json) to Claude Des
 }
 ```
 
-> **Cold-start note:** Hosted Standby containers scale down after 300s of inactivity. The first MCP request after an idle period may take ~15–30 seconds while the container warms up; subsequent calls return immediately. Ensure your MCP client allows a 30s+ initial handshake timeout.
+> **Cold-start note:** Hosted Standby containers scale down after 60s of inactivity. The first MCP request after an idle period may take ~15–30 seconds while the container warms up; subsequent calls return immediately. Ensure your MCP client allows a 30s+ initial handshake timeout.
 
 ---
 
