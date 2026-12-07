@@ -17,6 +17,12 @@
       "headers": {
         "Authorization": "Bearer <APIFY_TOKEN>"
       }
+    },
+    "us-liquor-licenses": {
+      "url": "https://illuminix--us-liquor-licenses-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer <APIFY_TOKEN>"
+      }
     }
   }
 }

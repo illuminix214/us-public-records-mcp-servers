@@ -1,6 +1,6 @@
 # US Public Records & Property Intelligence MCP Servers
 
-Hosted **Streamable HTTP MCP servers** (and batch API Actors on Apify) providing structured, normalized lead and compliance data across **36 live US municipal open-data feeds**—covering code violations, short-term rental (STR) permits, and commercial elevator/boiler/cooling-tower compliance—with **zero proxies, zero municipal logins, and zero setup**.
+Hosted **Streamable HTTP MCP servers** (and batch API Actors on Apify) providing structured, normalized lead and compliance data across **47 live US federal/state/municipal open-data feeds**—covering code violations, short-term rental (STR) permits, commercial elevator/boiler/cooling-tower compliance, and liquor license applications—with **zero proxies, zero municipal logins, and zero setup**.
 
 > This repository contains documentation, `.mcp.json` client configurations, sample schemas, and automation recipes for the hosted Apify Actors below. Source code remains hosted on Apify.
 
@@ -11,6 +11,7 @@ Hosted **Streamable HTTP MCP servers** (and batch API Actors on Apify) providing
 | **US Municipal Code & Building Violations** | **13** | Socrata open data | [Apify Store](https://apify.com/illuminix/us-code-violations-mcp-actor) | `https://illuminix--us-code-violations-mcp-actor.apify.actor/mcp` | `$0.005` start · `$0.002`/record · `$0.010`/MCP call |
 | **US Short-Term Rental (STR) Permits** | **13** | Socrata, CKAN, ArcGIS, CSV | [Apify Store](https://apify.com/illuminix/us-str-permits-mcp-actor) | `https://illuminix--us-str-permits-mcp-actor.apify.actor/mcp` | `$0.005` start · `$0.003`/record · `$0.010`/MCP call |
 | **US Commercial Elevator, Boiler & Cooling Towers** | **10** | Socrata open data | [Apify Store](https://apify.com/illuminix/us-mech-equipment-mcp) | `https://illuminix--us-mech-equipment-mcp.apify.actor/mcp` | `$0.005` start · `$0.004`/record · `$0.010`/MCP call |
+| **US Liquor License Applications & Permits** | **11** | Socrata open data | [Apify Store](https://apify.com/illuminix/us-liquor-licenses-mcp) | `https://illuminix--us-liquor-licenses-mcp.apify.actor/mcp` | `$0.005` start · `$0.003`/record · `$0.010`/MCP call |
 
 *(Note on pricing: prices in USD; Apify Store subscription tier discounts of **10% / 20% / 30% off** apply for Bronze / Silver / Gold subscribers. See each Actor's [Apify Store](https://apify.com/illuminix) page for live billing details.)*
 
@@ -46,6 +47,12 @@ Add [configs/mcp-all-servers.json](./configs/mcp-all-servers.json) to Claude Des
       "headers": {
         "Authorization": "Bearer <APIFY_TOKEN>"
       }
+    },
+    "us-liquor-licenses": {
+      "url": "https://illuminix--us-liquor-licenses-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer <APIFY_TOKEN>"
+      }
     }
   }
 }
@@ -69,6 +76,10 @@ Add [configs/mcp-all-servers.json](./configs/mcp-all-servers.json) to Claude Des
 - `list_supported_equipment_feeds()` — Lists all 10 commercial equipment & mechanical compliance feeds across 7 US cities (`nyc_elevators`, `nyc_cooling_towers`, `nyc_safety_violations`, `chicago_mech`, `chicago_hvac`, `sf_boilers`, `seattle_conveyance`, `la_mechanical`, `austin_mechanical`, `cincinnati_mech`).
 - `search_commercial_equipment(feed, zip_code, keyword, only_active, limit)` — Searches active equipment registrations, cooling tower sampling logs, boiler/conveyance permits, and bureau violations.
 
+### 4. US Liquor License Applications & Permits ([full docs](./docs/liquor-licenses.md))
+- `list_supported_liquor_feeds()` — Lists all 11 statewide & municipal liquor license feeds (`ny_pending`, `ny_active`, `tx_pending`, `tx_active`, `co_approved`, `co_active`, `ct_active`, `mo_new`, `wa_renewals`, `montgomery_md`, `nola_abo`).
+- `search_liquor_licenses(feed, zip_code, keyword, only_active, limit)` — Searches pending applications, newly approved bars/restaurants, active permits, upcoming renewals, owner entities, and phone contacts.
+
 ---
 
 ## Example AI Agent Prompts
@@ -87,8 +98,9 @@ Looking for scheduled CRM/Google Sheets pipelines via Apify REST API, **n8n**, *
 
 ## Official MCP Registry
 
-All three hosted Streamable HTTP servers include manifests (`server.json`) for publishing to `registry.modelcontextprotocol.io`:
+All four hosted Streamable HTTP servers include manifests (`server.json`) for publishing to `registry.modelcontextprotocol.io`:
 
 - `io.github.illuminix214/us-code-violations` ([manifest](./registry/us-code-violations/server.json))
 - `io.github.illuminix214/us-str-permits` ([manifest](./registry/us-str-permits/server.json))
 - `io.github.illuminix214/us-mech-equipment` ([manifest](./registry/us-mech-equipment/server.json))
+- `io.github.illuminix214/us-liquor-licenses` ([manifest](./registry/us-liquor-licenses/server.json))

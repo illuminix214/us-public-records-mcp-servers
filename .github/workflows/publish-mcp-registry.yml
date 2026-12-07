@@ -27,7 +27,8 @@ jobs:
           for manifest in \
             registry/us-code-violations/server.json \
             registry/us-str-permits/server.json \
-            registry/us-mech-equipment/server.json; do
+            registry/us-mech-equipment/server.json \
+            registry/us-liquor-licenses/server.json; do
             echo "=== Publishing ${manifest} ==="
             cp "${manifest}" ./server.json
             ./mcp-publisher validate server.json
